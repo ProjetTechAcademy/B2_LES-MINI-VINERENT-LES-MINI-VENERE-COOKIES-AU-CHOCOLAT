@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie des Compétences en Gestion de Projet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            text-align: justify;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flowchart-step {
+            border-color: #003F5C;
+            background-color: #ffffff;
+            color: #003F5C;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .flowchart-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .flowchart-arrow {
+            color: #7A5195;
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+        .tool-card {
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid;
+        }
+        .tool-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .detail-section {
+            background-color: #f8fafc;
+            border-left: 4px solid;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        /* Override specific text alignments */
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12 md:mb-16">
+            <h1 class="text-4xl md:text-6xl font-black text-[#003F5C] uppercase tracking-wide">Maîtriser le Projet d'Innovation</h1>
+            <p class="mt-4 text-lg md:text-xl text-[#374C80] max-w-3xl mx-auto">Une exploration visuelle des 4 compétences fondamentales avec leurs outils et méthodes associés.</p>
+        </header>
+
+        <main>
+            <section id="overview" class="mb-16">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-center text-[#003F5C] mb-2">Vue d'Ensemble des Compétences</h2>
+                    <p class="text-center text-gray-600 mb-6 max-w-2xl mx-auto">La réussite d'un projet repose sur un équilibre de compétences. Ce graphique montre la répartition de l'attention portée à chaque domaine clé lors de l'évaluation, basée sur le nombre de critères spécifiques.</p>
+                    <div class="chart-container">
+                        <canvas id="competencyDonutChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="value-proposition" class="mb-16">
+                 <h2 class="text-2xl md:text-3xl font-bold text-center text-[#003F5C] mb-2">C2.1: Forger une Proposition de Valeur Irrésistible</h2>
+                 <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Une proposition de valeur solide est le fondement de tout projet. Elle doit être pertinente, compétitive et unique pour capter l'attention et assurer l'adhésion.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <div class="text-6xl mb-4 text-[#EF5675]">🎯</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Pertinence</h3>
+                        <p class="text-gray-600">Répondre précisément à une problématique validée par le client et le commanditaire.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <div class="text-6xl mb-4 text-[#BC5090]">⚔️</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Avantage Concurrentiel</h3>
+                        <p class="text-gray-600">Présenter de façon synthétique et réaliste les bénéfices uniques face à la concurrence.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                         <div class="text-6xl mb-4 text-[#7A5195]">✨</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Singularité</h3>
+                        <p class="text-gray-600">Mettre en lumière le caractère unique et clair du projet pour marquer les esprits.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
+                    <div class="tool-card border-[#EF5675]">
+                        <div class="tool-icon text-[#EF5675]">👤</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Persona</h3>
+                        <p class="text-gray-600">Pour identifier les besoins et les frustrations de la cible, afin de construire une solution sur mesure.</p>
+                    </div>
+                    <div class="tool-card border-[#BC5090]">
+                        <div class="tool-icon text-[#BC5090]">🎯</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Value Proposition Canvas</h3>
+                        <p class="text-gray-600">Un canevas pour aligner la proposition de valeur sur les attentes des clients et les gains recherchés.</p>
+                    </div>
+                </div>
+
+                <!-- Section de détails ajoutée -->
+                <div class="detail-section border-[#003F5C]">
+                    <h3 class="text-xl md:text-2xl font-bold text-[#003F5C] mb-4">Zoom sur la Proposition de Valeur</h3>
+                    <p class="text-gray-700 mb-4">La proposition de valeur est la première brique de votre stratégie. Elle doit être claire et mémorable pour répondre à une question fondamentale du prospect : "Pourquoi devrais-je vous choisir, vous, plutôt qu'un concurrent ?".</p>
+                    <p class="text-gray-700 mb-2"><b>Justification :</b> Sans une proposition de valeur forte, votre projet, même techniquement parfait, risque de ne pas trouver son public. C'est le moteur de votre communication marketing et de votre argumentaire commercial.</p>
+                    <ul class="list-disc list-inside text-gray-700 mb-4">
+                        <li><b>Pertinence :</b> Il s'agit de <b>valider l'adéquation problème-solution</b>. Par exemple, si vous créez une application pour la gestion de tâches, la pertinence se justifie par le fait que les professionnels sont souvent submergés et cherchent à optimiser leur temps.</li>
+                        <li><b>Avantage Concurrentiel :</b> C'est ce qui vous différencie. Si la plupart des applications de gestion de tâches sont complexes, votre avantage peut être une <b>interface épurée et intuitive</b> qui ne nécessite aucune formation.</li>
+                        <li><b>Singularité :</b> C'est le petit plus qui vous rend unique. Par exemple, votre application est la seule à intégrer des fonctionnalités de collaboration via la voix, pour permettre des mises à jour rapides sans taper de texte.</li>
+                    </ul>
+                    <p class="text-gray-700"><b>Exemple d'application des outils :</b> L'utilisation d'un <b>Persona</b> vous permet de vous mettre dans la peau de votre utilisateur idéal ("Marine, 35 ans, cheffe de projet"), de comprendre ses "douleurs" (douleurs liées au fait de devoir jongler entre les emails, les outils de suivi et les appels téléphoniques) et ses "gains" souhaités (gagner du temps, réduire le stress). Le <b>Value Proposition Canvas</b> vous aide ensuite à formaliser cette compréhension en mappant les fonctionnalités de votre solution aux besoins réels du Persona.</p>
+                </div>
+            </section>
+            
+            <section id="organization" class="mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-[#003F5C] mb-2">C2.2: Piloter l'Organisation du Projet</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">De la méthode à la communication, une organisation rigoureuse est le moteur de la réussite.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto text-center">
+                    <div class="tool-card border-[#7A5195]">
+                        <div class="tool-icon text-[#7A5195]">⚙️</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Méthodes de Projet</h3>
+                        <p class="text-gray-600 mb-4">Le candidat choisit et détaille une méthodologie de projet adaptée. Il démontre sa maîtrise de la méthodologie de gestion de projet.</p>
+                        <h4 class="text-lg font-semibold text-[#7A5195]">Outils</h4>
+                        <ul class="list-none p-0 mt-2 text-gray-600">
+                            <li>Méthodes Agiles (Scrum, Kanban)</li>
+                            <li>Cycle en V (traditionnel)</li>
+                        </ul>
+                    </div>
+                    <div class="tool-card border-[#374C80]">
+                        <div class="tool-icon text-[#374C80]">🤝</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Gouvernance & Parties Prenantes</h3>
+                        <p class="text-gray-600 mb-4">Il identifie correctement les parties intéressées et propose une gouvernance de projet efficace (sponsors, instances de décision).</p>
+                        <h4 class="text-lg font-semibold text-[#374C80]">Outils</h4>
+                        <ul class="list-none p-0 mt-2 text-gray-600">
+                            <li>Matrice RACI</li>
+                            <li>Analyse des parties prenantes</li>
+                        </ul>
+                    </div>
+                    <div class="tool-card border-[#FFA600]">
+                        <div class="tool-icon text-[#FFA600]">📈</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Suivi & Pilotage</h3>
+                        <p class="text-gray-600 mb-4">Le candidat propose un compte rendu et un document de suivi pertinents. Le document de suivi est visuel et inclut les solutions, le rétroplanning et les livrables attendus.</p>
+                        <h4 class="text-lg font-semibold text-[#FFA600]">Outils</h4>
+                        <ul class="list-none p-0 mt-2 text-gray-600">
+                            <li>Diagramme de Gantt</li>
+                            <li>Tableaux de bord (KPI)</li>
+                            <li>Burndown Charts</li>
+                        </ul>
+                    </div>
+                    <div class="tool-card border-[#003F5C]">
+                        <div class="tool-icon text-[#003F5C]">📝</div>
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-2">Executive Summary</h3>
+                        <p class="text-gray-600 mb-4">L'executive summary est synthétique, percutant et pédagogique, reflétant la valeur générée par le projet.</p>
+                        <h4 class="text-lg font-semibold text-[#003F5C]">Outils</h4>
+                        <ul class="list-none p-0 mt-2 text-gray-600">
+                            <li>Synthèse & storytelling</li>
+                            <li>Pitch Deck</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section de détails ajoutée -->
+                <div class="detail-section border-[#003F5C]">
+                    <h3 class="text-xl md:text-2xl font-bold text-[#003F5C] mb-4">Zoom sur l'Organisation du Projet</h3>
+                    <p class="text-gray-700 mb-4">Une organisation bien pensée est cruciale pour anticiper les défis et assurer le bon déroulement du projet. Le choix de la méthode et la clarté des rôles et des responsabilités sont des éléments déterminants.</p>
+                    <p class="text-gray-700 mb-2"><b>Justification :</b> Le chef de projet en stratégie digitale ne peut pas tout faire. Son rôle est de s'assurer que l'équipe a les bons outils et la bonne structure pour atteindre les objectifs. C'est la différence entre un projet qui se perd dans les méandres et un projet qui livre de la valeur de manière incrémentale.</p>
+                    <ul class="list-disc list-inside text-gray-700 mb-4">
+                        <li><b>Méthodes de Projet :</b> Choisir entre une approche <b>Agile</b> (ex. Scrum pour le développement d'une application, avec des "sprints" courts et des ajustements constants) et une approche plus <b>traditionnelle</b> (ex. Cycle en V pour la mise en place d'un ERP, avec des étapes fixes et séquentielles) dépend de la nature du projet. L'agilité est privilégiée pour les projets innovants qui nécessitent une grande flexibilité.</li>
+                        <li><b>Gouvernance & Parties Prenantes :</b> L'utilisation d'une <b>Matrice RACI</b> (Responsible, Accountable, Consulted, Informed) est un excellent moyen de définir clairement qui fait quoi. Par exemple, pour la création d'un site web, la Matrice RACI précise que le développeur est <b>Responsible</b> de la mise en œuvre, le chef de projet est <b>Accountable</b>, le service marketing est <b>Consulted</b> sur le design, et le directeur général est simplement <b>Informed</b>.</li>
+                        <li><b>Suivi & Pilotage :</b> Les <b>KPI (Key Performance Indicators)</b> sont essentiels pour mesurer le succès. Par exemple, pour un projet de refonte de site, un KPI pourrait être l'augmentation du taux de conversion de 10% sur 3 mois. Le <b>Burndown Chart</b> (graphique d'avancement) permet de visualiser si l'équipe est en avance ou en retard par rapport au plan.</li>
+                        <li><b>Executive Summary :</b> C'est le document clé pour les décideurs. Il doit être concis et convaincant, car il est souvent lu en quelques minutes. C'est l'occasion de montrer que le projet est sur la bonne voie, qu'il apporte de la valeur et qu'il est géré avec rigueur.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="business-model-plan" class="mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                        <h2 class="text-2xl md:text-3xl font-bold text-center text-[#003F5C] mb-2">C2.3: Construire le Modèle Économique</h2>
+                        <p class="text-center text-gray-600 mb-6">Un projet viable repose sur un modèle économique équilibré entre les coûts, la valeur créée et les revenus générés.</p>
+                        <div class="flex flex-col md:flex-row justify-around items-center text-center mt-8">
+                            <div class="flex flex-col items-center mb-6 md:mb-0">
+                                <div class="w-32 h-32 rounded-full border-4 border-[#EF5675] flex items-center justify-center p-2">
+                                    <span class="font-bold">Coûts de Fonctionnement</span>
+                                </div>
+                            </div>
+                             <div class="text-3xl font-bold text-[#374C80] mx-4">+</div>
+                             <div class="flex flex-col items-center mb-6 md:mb-0">
+                                <div class="w-32 h-32 rounded-full border-4 border-[#BC5090] flex items-center justify-center p-2">
+                                    <span class="font-bold">Valeur Générée</span>
+                                </div>
+                            </div>
+                            <div class="text-3xl font-bold text-[#374C80] mx-4">=</div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-32 h-32 rounded-full border-4 border-[#7A5195] flex items-center justify-center p-2">
+                                    <span class="font-bold">Stratégie de Revenus</span>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="flex justify-center mt-12">
+                            <div class="tool-card border-[#FFA600] max-w-lg">
+                                <div class="tool-icon text-[#FFA600]">💲</div>
+                                <h3 class="text-xl font-bold text-[#003F5C] mb-2">Business Model Canvas</h3>
+                                <p class="text-gray-600">Un outil stratégique pour visualiser et analyser tous les aspects du modèle économique, des partenariats clés aux sources de revenus.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                        <h2 class="text-2xl md:text-3xl font-bold text-center text-[#003F5C] mb-2">C2.4: Évaluer la Complétude du Business Plan</h2>
+                        <p class="text-center text-gray-600 mb-6">Le business plan est la feuille de route stratégique de votre projet. Ce graphique illustre l'importance relative de chaque composant pour une évaluation complète.</p>
+                        <div class="chart-container !max-w-full">
+                            <canvas id="businessPlanChart"></canvas>
+                        </div>
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
+                            <div class="tool-card border-[#FF764A]">
+                                <div class="tool-icon text-[#FF764A]">📊</div>
+                                <h3 class="text-xl font-bold text-[#003F5C] mb-2">Plan Financier</h3>
+                                <p class="text-gray-600">Établir des prévisions claires des investissements, des revenus et des charges pour démontrer la rentabilité du projet.</p>
+                            </div>
+                            <div class="tool-card border-[#BC5090]">
+                                <div class="tool-icon text-[#BC5090]">💰</div>
+                                <h3 class="text-xl font-bold text-[#003F5C] mb-2">Stratégie de Financement</h3>
+                                <p class="text-gray-600">Identifier les sources de financement potentielles (capital, subventions, prêts) en fonction des besoins du projet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Section de détails ajoutée -->
+                <div class="detail-section border-[#003F5C]">
+                    <h3 class="text-xl md:text-2xl font-bold text-[#003F5C] mb-4">Zoom sur le Modèle Économique & le Business Plan</h3>
+                    <p class="text-gray-700 mb-4">Ces deux compétences sont inséparables. Le <b>Business Model Canvas</b> (BMC) est votre outil de réflexion stratégique, et le <b>Business Plan</b> est le document qui formalise et justifie cette stratégie auprès de vos partenaires et investisseurs.</p>
+                    <p class="text-gray-700 mb-2"><b>Justification :</b> Un projet digital ne peut pas survivre sur la seule base d'une bonne idée. Il doit être rentable et financable. Le BMC permet de faire une analyse rapide pour s'assurer que toutes les composantes d'un modèle économique sont prises en compte (ex. : la création de valeur pour les clients, les flux de revenus, la structure de coûts, les ressources clés, les activités, etc.). Le Business Plan, lui, argumente en profondeur la viabilité de ce modèle avec des données chiffrées.</p>
+                    <ul class="list-disc list-inside text-gray-700 mb-4">
+                        <li><b>Plan Financier :</b> Il est composé de plusieurs éléments cruciaux : le <b>compte de résultat prévisionnel</b> (pour estimer la rentabilité), le <b>plan de financement initial</b> (pour les besoins en capitaux au démarrage) et le <b>budget de trésorerie</b> (pour s'assurer que l'entreprise n'aura pas de problèmes de liquidités). Ces documents justifient le "réalisme des moyens" et la "cohérence des investissements" mentionnés dans le quiz.</li>
+                        <li><b>Stratégie de Financement :</b> Un expert en stratégie digitale doit savoir que différentes options existent. Si le projet est un petit service, le <b>financement personnel (bootstrapping)</b> ou le <b>crowdfunding</b> sont des options. Si l'ambition est grande, il faudra envisager des <b>investisseurs (Business Angels, VCs)</b> et être prêt à présenter un "Pitch Deck" convaincant.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-12 border-t pt-8">
+            <p class="text-gray-600">Infographie générée pour visualiser les critères d'évaluation de la gestion de projet d'innovation et de transformation.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const wrapLabel = (label) => {
+                const maxLen = 16;
+                if (label.length <= maxLen) return label;
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for(const word of words) {
+                    if ((currentLine + ' ' + word).length > maxLen && currentLine.length > 0) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = currentLine ? currentLine + ' ' + word : word;
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            };
+
+            const competencyData = {
+                labels: ['Proposition de Valeur (C2.1)', 'Organisation (C2.2)', 'Modèle Économique (C2.3)', 'Business Plan (C2.4)'],
+                datasets: [{
+                    label: 'Nombre de Critères',
+                    data: [3, 6, 3, 5],
+                    backgroundColor: ['#EF5675', '#7A5195', '#FFA600', '#003F5C'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            };
+            const competencyCtx = document.getElementById('competencyDonutChart').getContext('2d');
+            new Chart(competencyCtx, {
+                type: 'doughnut',
+                data: competencyData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            const businessPlanData = {
+                labels: [
+                    wrapLabel('Maîtrise de la structure'),
+                    wrapLabel('Complétude du document'),
+                    wrapLabel('Réalisme des moyens'),
+                    wrapLabel('Cohérence des investissements'),
+                    wrapLabel('Évaluation des charges')
+                ],
+                datasets: [{
+                    label: 'Importance pour la validation',
+                    data: [90, 95, 85, 92, 88],
+                    backgroundColor: ['#003F5C', '#7A5195', '#BC5090', '#FF764A', '#FFA600'],
+                    borderColor: '#ffffff',
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            };
+            const businessPlanCtx = document.getElementById('businessPlanChart').getContext('2d');
+            new Chart(businessPlanCtx, {
+                type: 'bar',
+                data: businessPlanData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Score d\'importance (%)'
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false
+                           }
+                        }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+    
+    <section class="mt-16 p-6 md:p-8 bg-white rounded-2xl shadow-lg">
+        <header class="text-center mb-12 md:mb-16">
+            <h2 class="text-4xl md:text-5xl font-black text-[#003F5C] uppercase tracking-wide">Accompagnement de "Les Mini Vénères"</h2>
+            <p class="mt-4 text-lg md:text-xl text-[#374C80] max-w-3xl mx-auto">Stratégie digitale et développement pour une marque artisanale et locale.</p>
+        </header>
+
+        <article>
+            <p class="mb-8">Pour accompagner Mathilde dans son projet de création de "Les Mini Vénères", nous allons développer une stratégie digitale complète, en nous basant sur les fondamentaux de la gestion de projet et en répondant aux questions posées. L'objectif est de formaliser une approche pragmatique et efficace pour une créatrice qui travaille seule, en s'appuyant sur les valeurs de sa marque : le fait maison, les produits bio et locaux.</p>
+
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-[#7A5195] mb-4">Partie 1 : Élaborer la proposition de valeur d'un projet</h3>
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 1.1 : Proposer deux propositions de valeur</h4>
+                    <p class="mb-4">Voici deux propositions de valeur pour "Les Mini Vénères", conçues pour mettre en avant ses forces uniques et attirer sa clientèle cible.</p>
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                        <p class="font-bold">Proposition de Valeur n°1 : Le Goût de la Proximité</p>
+                        <p><b>Titre :</b> Les Mini Vénères, le cookie qui a le goût de l'essentiel.</p>
+                        <p><b>Slogan :</b> Un cookie artisanal, 100% bio et tracé, pour une pause gourmande et engagée.</p>
+                        <p><b>Éléments différenciants :</b>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><b>Produits 100% bio et locaux :</b> Tous les ingrédients proviennent de producteurs certifiés et situés à moins de 50 km du lieu de production. Cette traçabilité est une garantie de qualité et de transparence pour le client.</li>
+                                <li><b>Artisanal et fait maison :</b> Chaque cookie est façonné à la main par Mathilde, assurant une qualité constante et un aspect unique qui se démarque de la production industrielle.</li>
+                            </ul>
+                        </p>
+                        <p><b>Exemple d'application :</b>
+                            Sur Instagram, un post pourrait mettre en scène une vidéo de Mathilde en train de confectionner les cookies, avec le slogan en surimpression. La légende détaillerait la provenance des ingrédients, par exemple la farine d'un moulin local, avec le nom du producteur. Cela renforce l'aspect humain et transparent de la marque.</p>
+                        <p><b>Impacts attendus :</b>
+                            Augmentation de la valeur perçue des produits, création d'un lien de confiance fort avec les consommateurs et fidélisation d'une clientèle sensible aux enjeux éthiques et écologiques.</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <p class="font-bold">Proposition de Valeur n°2 : La Gourmandise sans Compromis</p>
+                        <p><b>Titre :</b> Les Mini Vénères, la gourmandise qui fait du bien.</p>
+                        <p><b>Slogan :</b> Des cookies d'exception, aussi délicieux que respectueux de la planète.</p>
+                        <p><b>Éléments différenciants :</b>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><b>Qualité supérieure des ingrédients :</b> Le choix exclusif de produits bio, notamment de la vanille et du chocolat noir de haute qualité, garantit un profil de saveur riche et une expérience gustative unique.</li>
+                                <li><b>Respect de l'environnement :</b> Le concept d'approvisionnement local réduit considérablement l'empreinte carbone et soutient l'économie locale.</li>
+                            </ul>
+                        </p>
+                        <p><b>Exemple d'application :</b>
+                            Une campagne publicitaire pourrait mettre l'accent sur le goût. Une photo macro d'un cookie au chocolat fondant, avec le slogan "La gourmandise qui fait du bien" et un texte décrivant la qualité du chocolat utilisé, pourrait être ciblée vers des amateurs de pâtisserie sur les réseaux sociaux. La phrase "made in France" sera également mise en avant.</p>
+                        <p><b>Impacts attendus :</b>
+                            Attirer une clientèle de gourmets prête à payer un prix plus élevé pour une qualité supérieure, et se positionner comme une marque haut de gamme sur le marché du cookie artisanal.</p>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 1.2 : Proposer un calendrier fonctionnel hebdomadaire</h4>
+                    <p class="mb-4">Pour une personne seule, une organisation rigoureuse est essentielle pour optimiser le temps et éviter l'épuisement. Ce calendrier propose une répartition des tâches pour Mathilde, axée sur l'efficacité et la flexibilité.</p>
+                    <table class="w-full border-collapse border border-gray-300">
+                        <thead>
+                            <tr class="bg-gray-100">
+                                <th class="p-2 border border-gray-300">Jour</th>
+                                <th class="p-2 border border-gray-300">Tâches</th>
+                                <th class="p-2 border border-gray-300">Optimisation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2 border border-gray-300 font-semibold">Lundi</td>
+                                <td class="p-2 border border-gray-300"><b>Approvisionnement :</b> Aller chercher les produits locaux (farine, œufs, sucre) chez les producteurs dans un rayon de 50km.</td>
+                                <td class="p-2 border border-gray-300">Planifier un itinéraire optimisé pour minimiser les déplacements. Anticiper les besoins pour plusieurs jours.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300 font-semibold">Mardi</td>
+                                <td class="p-2 border border-gray-300"><b>Production (Gros volume) :</b> Préparation et cuisson d'une grande quantité de cookies pour la semaine.</td>
+                                <td class="p-2 border border-gray-300">Préparer les ingrédients la veille. Utiliser des processus standardisés pour maximiser le nombre de fournées.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300 font-semibold">Mercredi</td>
+                                <td class="p-2 border border-gray-300"><b>Finition & Envoi :</b> Emballage des commandes et dépôts des colis.</td>
+                                <td class="p-2 border border-gray-300">Préparer tous les emballages en amont. Centraliser les dépôts pour un seul trajet. Utiliser des étiquettes d'expédition pré-imprimées.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300 font-semibold">Jeudi</td>
+                                <td class="p-2 border border-gray-300"><b>Marketing Digital :</b> Création de contenu (photos, vidéos), planification de posts sur les réseaux sociaux. Répondre aux commentaires.</td>
+                                <td class="p-2 border border-gray-300">Utiliser un outil de planification de posts (comme Buffer ou Hootsuite) pour programmer le contenu de la semaine en une seule fois.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300 font-semibold">Vendredi</td>
+                                <td class="p-2 border border-gray-300"><b>Gestion administrative & Commerciale :</b> Facturation, gestion du site e-commerce, prospection de nouveaux partenaires BtoB.</td>
+                                <td class="p-2 border border-gray-300">Définir des plages horaires dédiées pour chaque tâche. Automatiser la facturation si possible.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300 font-semibold">Samedi</td>
+                                <td class="p-2 border border-gray-300"><b>Vente directe ou Marché :</b> Si Mathilde souhaite vendre sur un marché, cette journée y sera dédiée.</td>
+                                <td class="p-2 border border-gray-300">Préparer le stand la veille. Se concentrer sur l'interaction avec les clients pour renforcer la notoriété.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border border-gray-300 font-semibold">Dimanche</td>
+                                <td class="p-2 border border-gray-300"><b>Repos & Préparation :</b> Jour de repos pour Mathilde. Préparation des listes de courses pour le lundi.</td>
+                                <td class="p-2 border border-gray-300">Essentiel pour la créatrice afin d'éviter le surmenage. Le repos est une forme d'optimisation.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 1.3 : Agrémentez la proposition de valeur pour le BtoB</h4>
+                    <p class="mb-4">Pour attirer des partenaires comme des salons de thé et des épiceries fines, la proposition de valeur doit s'adapter en mettant l'accent sur les bénéfices commerciaux pour eux. </p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><b>Proposition 1 : L'offre "Mini Vénères Pro"</b><br>
+                            Mise en avant de la qualité, la traçabilité et le caractère artisanal comme un argument de vente pour le partenaire. Les salons de thé peuvent se positionner comme des lieux engagés, en proposant des produits exclusifs. L'offre inclurait des emballages en gros, des fiches produit détaillées pour les clients finaux et un prix revendeur attractif.</li>
+                        <li><b>Proposition 2 : Le Partenariat "Croustillant"</b><br>
+                            Il s'agit d'un partenariat de co-création. Mathilde pourrait proposer à un salon de thé ou une épicerie fine de créer un cookie exclusif pour eux, en utilisant un ingrédient local de leur choix. Cela renforce leur identité de marque commune et crée une offre unique, non disponible ailleurs.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-[#7A5195] mb-4">Partie 2 : Définir l'organisation, les étapes et les besoins en ressources d'un projet</h3>
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 2.1 : Plan de suivi de la stratégie digitale</h4>
+                    <p class="mb-4">Voici un plan de suivi avec les étapes clés pour le lancement de la stratégie digitale de Mathilde, ainsi que les impacts mesurables attendus.</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><b>Étape 1 : Lancement des réseaux sociaux (Mois 1)</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Actions :</b> Création des comptes Instagram et Facebook. Mise en ligne de 10-15 posts initiaux (photos de produits, présentation de Mathilde, histoire de la marque).</li>
+                                <li><b>Impacts attendus :</b> Atteinte des 500 premiers abonnés, 50 likes par post en moyenne.</li>
+                            </ul>
+                        </li>
+                        <li><b>Étape 2 : Création de contenu régulier (Mois 2-3)</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Actions :</b> Publication de 3 à 5 posts par semaine. Lancement de 2 à 3 Stories par jour. Début des collaborations avec des influenceurs locaux.</li>
+                                <li><b>Impacts attendus :</b> Augmentation de 30% du taux d'engagement, croissance de l'audience de 20% par mois, apparition des 10 premières commandes via les réseaux sociaux.</li>
+                            </ul>
+                        </li>
+                        <li><b>Étape 3 : Interaction et fidélisation (Mois 4-6)</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Actions :</b> Lancement d'un jeu-concours. Mise en place d'un système de newsletter. Mise en avant des avis clients.</li>
+                                <li><b>Impacts attendus :</b> Augmentation de 15% du taux de conversion (clics vers le site e-commerce), augmentation des commandes de 30% par rapport au trimestre précédent.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="mt-4"><b>Livrable à créer :</b> Un tableau de bord de suivi avec les indicateurs clés (KPIs) des réseaux sociaux (nombre de followers, taux d'engagement, trafic web généré, nombre de commandes).</p>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 2.2 : Plan opérationnel pour une campagne publicitaire ciblée</h4>
+                    <p class="mb-4">Pour une campagne publicitaire ciblée sur les réseaux sociaux (Facebook & Instagram), voici un plan opérationnel simple et efficace.</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><b>Objectif :</b> Augmenter la visibilité de la marque et générer des commandes en ligne.</li>
+                        <li><b>Cible :</b> Femmes et hommes, 25-45 ans, résidant à moins de 50km du lieu de production, intéressés par la cuisine, le bio, les produits locaux et l'artisanat.</li>
+                        <li><b>Ressources nécessaires :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Outils :</b> Facebook Ads Manager (plateforme de gestion des campagnes publicitaires), un compte Instagram Business.</li>
+                                <li><b>Compétences :</b> Maîtrise de base des plateformes publicitaires, création de visuels attractifs (photos de haute qualité), rédaction de textes publicitaires percutants (copywriting).</li>
+                            </ul>
+                        </li>
+                        <li><b>Budget prévisionnel :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Budget total :</b> 300 € sur 3 semaines.</li>
+                                <li><b>Répartition :</b>
+                                    <ul class="list-square list-inside ml-8">
+                                        <li><b>Visuels :</b> 50 € (pour des photos professionnelles des cookies et des ingrédients).</li>
+                                        <li><b>Campagne de visibilité (150 €) :</b> Diffusion de visuels pour se faire connaître auprès d'une large audience ciblée.</li>
+                                        <li><b>Campagne de conversion (100 €) :</b> Diffusion de publicités avec un bouton d'achat, ciblant les personnes ayant déjà interagi avec le compte.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-[#7A5195] mb-4">Partie 3 : Définir un modèle économique</h3>
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 3.1 : Optimiser les produits bio et locaux comme levier économique</h4>
+                    <p class="mb-4">L'utilisation de produits bio et locaux n'est pas qu'un choix éthique, c'est un véritable levier économique pour "Les Mini Vénères".</p>
+                    <p><b>Modèle économique :</b> Le modèle économique est basé sur la vente directe au consommateur (D2C) via une plateforme e-commerce et une présence sur les marchés locaux, ainsi que sur une distribution sélective en B2B auprès de partenaires partageant les mêmes valeurs. Ce modèle permet de se passer d'intermédiaires et de conserver une marge plus importante.</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><b>Objectifs :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Augmenter le panier moyen :</b> En proposant des packs de plusieurs saveurs ou des abonnements mensuels, inciter les clients à acheter plus.</li>
+                                <li><b>Justifier une tarification premium :</b> Les produits bio, locaux et artisanaux ont une valeur perçue supérieure, permettant de fixer un prix plus élevé que la concurrence industrielle.</li>
+                                <li><b>Bâtir une image de marque forte :</b> L'engagement local et bio devient un argument de vente et un facteur de différenciation qui attire une clientèle engagée et fidèle.</li>
+                            </ul>
+                        </li>
+                        <li><b>Tarification (exemple) :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Prix par cookie :</b> 2,50€ à 3,00€.</li>
+                                <li><b>Prix par sachet (4 cookies) :</b> 9,00€ à 11,00€.</li>
+                                <li><b>Prix BtoB :</b> Un tarif de gros serait établi, par exemple 1,80€ le cookie, permettant aux revendeurs de dégager une marge.</li>
+                            </ul>
+                        </li>
+                        <li><b>Chiffre d'affaires prévisionnel :</b>
+                            <p>En se basant sur la capacité de production d'une personne seule, estimons une production de 200 cookies par semaine. Si 80% sont vendus en sachet au prix moyen de 10€ et 20% en BtoB au prix de 1,80€ le cookie, cela donne :</p>
+                            <p><b>Particuliers (160 cookies / 40 sachets) :</b> 40 sachets x 10€ = 400€/semaine</p>
+                            <p><b>BtoB (40 cookies) :</b> 40 cookies x 1,80€ = 72€/semaine</p>
+                            <p><b>Chiffre d'affaires hebdomadaire :</b> 400€ + 72€ = 472€</p>
+                            <p><b>Chiffre d'affaires annuel :</b> 472€ x 52 semaines = 24 544€</p>
+                            <p class="mt-2">Ce chiffre est une estimation simple qui ne prend pas en compte les coûts. Un calcul plus détaillé sera nécessaire dans le plan financier.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 3.2 : Avantages et inconvénients de l'économie circulaire</h4>
+                    <p class="mb-4">Intégrer un modèle d'économie circulaire (emballages réutilisables, réduction des déchets) peut être un atout majeur, mais cela s'accompagne de défis. Voici les avantages et les inconvénients de cette approche.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <p class="font-bold text-[#4CAF50] mb-2">Avantages</p>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><b>Image de marque positive :</b> Le concept attire une clientèle soucieuse de l'environnement, renforçant la réputation de la marque.</li>
+                                <li><b>Fidélisation de la clientèle :</b> Un système de consigne (emballages réutilisables) encourage les clients à revenir.</li>
+                                <li><b>Réduction des coûts à long terme :</b> Moins d'achat d'emballages jetables, une fois le système mis en place.</li>
+                                <li><b>Différenciation concurrentielle :</b> Peu de concurrents sur le marché du cookie artisanal proposent ce type de modèle, ce qui offre un avantage unique.</li>
+                                <li><b>Source de revenus supplémentaire :</b> Possibilité de monétiser la consigne ou de proposer un abonnement avec retour des contenants.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#F44336] mb-2">Inconvénients</p>
+                            <ul class="list-disc list-inside ml-4">
+                                <li><b>Complexité logistique :</b> La gestion des emballages de retour, leur nettoyage et leur réintégration dans la chaîne de production.</li>
+                                <li><b>Coûts initiaux élevés :</b> L'achat d'emballages réutilisables, plus robustes, peut représenter un investissement initial important.</li>
+                                <li><b>Difficulté de mise à l'échelle :</b> Gérer des retours d'emballages devient très compliqué si le volume de commandes augmente fortement.</li>
+                                <li><b>Responsabilité légale :</b> Gérer l'hygiène et la conformité des emballages réutilisés selon les normes sanitaires.</li>
+                                <li><b>Acceptation client :</b> Certains clients pourraient trouver le système contraignant et préférer la simplicité des emballages jetables.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-[#7A5195] mb-4">Partie 4 : Définir un business plan d'un projet de transformation</h3>
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 4.1 : Plan synthétique d'un business plan</h4>
+                    <p class="mb-4">Le business plan est la feuille de route pour le lancement des "Mini Vénères". Voici une structure synthétique.</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><b>Executive Summary :</b>
+                            Présentation percutante du projet, de l'équipe (Mathilde), du marché, de la proposition de valeur unique et des chiffres clés (prévisions de CA, besoin de financement).</li>
+                        <li><b>Présentation de l'entreprise :</b>
+                            Nom (Les Mini Vénères), statut juridique (ex: micro-entreprise), mission, valeurs (bio, local, artisanal), équipe (Mathilde, créatrice).</li>
+                        <li><b>Analyse du marché :</b>
+                            Étude de la concurrence (pâtisseries industrielles, autres artisans locaux). Analyse de la clientèle cible. Positionnement sur le marché (prix premium, qualité, éthique).</li>
+                        <li><b>Stratégie Marketing et Commerciale :</b>
+                            Plan d'action pour le développement digital (réseaux sociaux, site e-commerce), stratégie de prix, plan de communication (storytelling, collaboration avec des influenceurs locaux).</li>
+                        <li><b>Plan Opérationnel :</b>
+                            Processus de production (sourcing, fabrication, emballage), gestion des commandes et logistique (colis, points de vente BtoB).</li>
+                        <li><b>Plan Financier :</b>
+                            Compte de résultat prévisionnel, budget de trésorerie, plan de financement initial (besoin en investissement pour les équipements, la communication, le stock initial).</li>
+                    </ul>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 4.2 : Évaluation des besoins en ressources</h4>
+                    <p class="mb-4">Pour optimiser la production et la distribution, Mathilde aura besoin des ressources suivantes.</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><b>Ressources humaines :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li>Mathilde (créatrice, productrice, marketeuse).</li>
+                                <li>À terme, un(e) stagiaire ou un(e) freelance pour la gestion des réseaux sociaux ou la préparation des commandes.</li>
+                            </ul>
+                        </li>
+                        <li><b>Ressources financières :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li>Fonds propres pour l'investissement initial (ex: 2 000€).</li>
+                                <li>Besoin d'un petit prêt bancaire ou d'un financement participatif si les coûts d'équipement sont élevés.</li>
+                            </ul>
+                        </li>
+                        <li><b>Ressources matérielles :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li>Four professionnel (pour augmenter le volume de production), batteur sur socle de grande capacité.</li>
+                                <li>Outils de pâtisserie spécifiques, plans de travail, matériel de conditionnement et de stockage.</li>
+                                <li>Emballages personnalisés.</li>
+                            </ul>
+                        </li>
+                        <li><b>Ressources immatérielles :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li>Plateforme e-commerce (Shopify, Wix, ou un site sur mesure).</li>
+                                <li>Nom de domaine et adresse e-mail professionnelle.</li>
+                                <li>Identité visuelle (logo, charte graphique).</li>
+                                <li>Compte sur les réseaux sociaux.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-xl font-semibold text-[#003F5C] mb-2">Question 4.3 : Intégrer et exploiter les innovations technologiques</h4>
+                    <p class="mb-4">Pour une entreprise artisanale, la technologie peut devenir un puissant levier de croissance, de visibilité et d'optimisation.</p>
+                    <ul class="list-disc list-inside ml-4">
+                        <li><b>Pour optimiser la production :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Gestion digitale des stocks :</b> Utiliser un logiciel simple pour suivre les matières premières et anticiper les réapprovisionnements.</li>
+                                <li><b>Automatisation des tâches :</b> Mettre en place des outils pour envoyer automatiquement les confirmations de commande et les numéros de suivi aux clients.</li>
+                                <li><b>Recettes numérisées :</b> Créer un fichier numérique de recettes pour un accès rapide et une standardisation.</li>
+                            </ul>
+                        </li>
+                        <li><b>Pour augmenter la visibilité des cookies :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Storytelling sur les réseaux sociaux :</b> Utiliser des vidéos courtes et dynamiques (Reels, TikTok) pour montrer l'aspect "fait maison" et la traçabilité des produits (par exemple, une visite chez un producteur de farine).</li>
+                                <li><b>Collaborations avec des influenceurs :</b> S'associer avec des micro-influenceurs locaux qui partagent les mêmes valeurs pour toucher une audience qualifiée et authentique.</li>
+                                <li><b>Publicité ciblée :</b> Utiliser les outils publicitaires des réseaux sociaux pour atteindre des prospects précis dans une zone géographique déterminée.</li>
+                            </ul>
+                        </li>
+                        <li><b>Pour saisir de nouvelles opportunités commerciales :</b>
+                            <ul class="list-circle list-inside ml-8">
+                                <li><b>Abonnements :</b> Mettre en place un système d'abonnement pour une livraison régulière de cookies, assurant un revenu récurrent et une meilleure fidélisation.</li>
+                                <li><b>Vente de "kits" :</b> Proposer des kits de cookies à faire chez soi, avec un sachet d'ingrédients pré-pesés et une recette numérique. Cela diversifie l'offre et attire une clientèle qui aime cuisiner.</li>
+                                <li><b>Boutique en ligne :</b> Permettre aux clients de faire des précommandes ou des commandes personnalisées directement via le site e-commerce, en rendant le processus d'achat fluide et agréable.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const wrapLabel = (label) => {
+                const maxLen = 16;
+                if (label.length <= maxLen) return label;
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for(const word of words) {
+                    if ((currentLine + ' ' + word).length > maxLen && currentLine.length > 0) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = currentLine ? currentLine + ' ' + word : word;
+                    }
+                }
+                lines.push(currentLine);
+                return lines;
+            };
+
+            const competencyData = {
+                labels: ['Proposition de Valeur (C2.1)', 'Organisation (C2.2)', 'Modèle Économique (C2.3)', 'Business Plan (C2.4)'],
+                datasets: [{
+                    label: 'Nombre de Critères',
+                    data: [3, 6, 3, 5],
+                    backgroundColor: ['#EF5675', '#7A5195', '#FFA600', '#003F5C'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            };
+            const competencyCtx = document.getElementById('competencyDonutChart').getContext('2d');
+            new Chart(competencyCtx, {
+                type: 'doughnut',
+                data: competencyData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            const businessPlanData = {
+                labels: [
+                    wrapLabel('Maîtrise de la structure'),
+                    wrapLabel('Complétude du document'),
+                    wrapLabel('Réalisme des moyens'),
+                    wrapLabel('Cohérence des investissements'),
+                    wrapLabel('Évaluation des charges')
+                ],
+                datasets: [{
+                    label: 'Importance pour la validation',
+                    data: [90, 95, 85, 92, 88],
+                    backgroundColor: ['#003F5C', '#7A5195', '#BC5090', '#FF764A', '#FFA600'],
+                    borderColor: '#ffffff',
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            };
+            const businessPlanCtx = document.getElementById('businessPlanChart').getContext('2d');
+            new Chart(businessPlanCtx, {
+                type: 'bar',
+                data: businessPlanData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Score d\'importance (%)'
+                            }
+                        },
+                        y: {
+                           ticks: {
+                                autoSkip: false
+                           }
+                        }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
